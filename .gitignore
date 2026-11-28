@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+_kb_variants/
+.DS_Store
+.env
