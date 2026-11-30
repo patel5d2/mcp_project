@@ -11,6 +11,11 @@
   live screens, not slides.
 - Each client cell starts its own server process, so a cell takes a second or two. Everything is deterministic, so a live
   run prints the numbers below.
+- Keep the three JSON lines from section 2 in a text file or note, ready to copy one at a time.
+- **After recording:** make sure every cell has run, save the notebook (Cmd-S) so its outputs are stored, then commit
+  and push. The live run rewrites `results_mine.csv` with identical contents (verified), so it shows no diff.
+- **Stopping the server:** press **Ctrl-D**, not Ctrl-C. Ctrl-C leaves it waiting on stdin until you press Enter
+  (tested: Ctrl-D exits in about half a second with status 0).
 
 ---
 
@@ -33,7 +38,20 @@
 > JSON-RPC messages on its standard input and answers on standard output. The banner goes to stderr so it can't
 > corrupt the protocol stream. Nothing is listening on the network, and the server runs as my user.
 
-**[SCREEN]** Ctrl-C. Switch to `project_mcp_server.py`. Scroll to `_SIMULATED_HOSTS`, then to `10.0.0.30`.
+**[SCREEN]** Paste these three lines one at a time, pressing Enter after each:
+
+```text
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"terminal","version":"0"}}}
+{"jsonrpc":"2.0","method":"notifications/initialized"}
+{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"triage_host","arguments":{"target":"10.0.0.30"}}}
+```
+
+> I'll act as the client by hand. initialize: the server answers with its name, protocol version 2025-11-25, and
+> its capabilities: tools, resources, prompts. The second line is a notification, so it gets no reply. The third is
+> tools/call on my triage tool, and the result comes back as a text content block. That is the whole protocol: a
+> client library just writes these lines for me.
+
+**[SCREEN]** Ctrl-D (the server exits). Switch to `project_mcp_server.py`. Scroll to `_SIMULATED_HOSTS`, then to `10.0.0.30`.
 
 > These are simulated nmap results: four course lab hosts, and at the bottom my host, 10.0.0.30, an edge
 > appliance in front of a Java app. I chose three banners that each test something different: BusyBox telnetd,
