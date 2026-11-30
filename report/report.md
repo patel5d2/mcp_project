@@ -3,7 +3,7 @@
 IT7075 Applied AI for Cybersecurity · Dharmin V. Patel
 
 - **GitHub project folder:** https://github.com/patel5d2/mcp_project
-- **Video walkthrough:** [ADD LINK]
+- **Video walkthrough:** [Watch the video on SharePoint](https://mailuc-my.sharepoint.com/:v:/g/personal/patel5d2_mail_uc_edu/IQCic1FIh0pxTKf4VJDkmAkXAXblX6Z8Jb1qzVmYz-iwhJQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=lLvL48)
 
 The version-aware lookup grounds 11 of 11 lab services after the knowledge-base fix. The lecture tool grounds 8. On my own host, one vague entry turned an honest "no data" into a confident wrong advisory.
 
